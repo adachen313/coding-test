@@ -1,0 +1,564 @@
+:root {
+    /* 莫蘭迪色系 (Morandi Palette) */
+    --bg-color: #f6f5f0;           /* 溫暖的灰白色，作為底色 */
+    --text-main: #4d4b46;          /* 柔和的深炭灰，代替純黑，降低對比度 */
+    --text-light: #837f76;         /* 灰褐色，用於副標題與次要文字 */
+    --accent-primary: #9ba89e;     /* 鼠尾草綠 (Sage Green)，帶來療癒平靜感 */
+    --accent-primary-hover: #839186;
+    --accent-secondary: #d4c5c0;   /* 藕粉色 / 灰粉，用於圖形或點綴 */
+    
+    /* 玻璃擬態 (Glassmorphism) 卡片背景 */
+    --card-bg: rgba(255, 255, 255, 0.65);
+    --card-border: rgba(255, 255, 255, 0.5);
+    
+    /* 字體設定 */
+    --font-heading: 'Noto Serif TC', serif;
+    --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    
+    /* 圓角與陰影 */
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 8px;
+    --shadow-soft: 0 10px 40px -10px rgba(131, 127, 118, 0.12);
+    --shadow-inner: inset 0 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* 背景裝飾：利用模糊的色塊營造靈性、流動的療癒氛圍 */
+.background-decor {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    opacity: 0.55;
+    animation: float 20s ease-in-out infinite;
+}
+
+.blob-1 {
+    width: 600px;
+    height: 600px;
+    background: var(--accent-secondary);
+    top: -150px;
+    left: -200px;
+    opacity: 0.55;
+}
+
+.blob-2 {
+    width: 700px;
+    height: 700px;
+    background: #e1e4dc; /* 淡淡的灰綠色 */
+    bottom: -200px;
+    right: -250px;
+    opacity: 0.55;
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(40px) scale(1.05); }
+}
+
+/* 主要排版容器 */
+.container {
+    width: 100%;
+    max-width: 860px;
+    padding: 80px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    z-index: 1;
+}
+
+/* ------ 上方：首圖與標題區域 ------ */
+.hero {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+    margin-bottom: 16px;
+    display: block;
+}
+
+h1 {
+    font-family: var(--font-heading);
+    font-size: 3.2rem;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    max-width: 540px;
+    margin: 0 auto;
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+/* ------ UI 卡片組件 (玻璃擬態) ------ */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    padding: 48px;
+    box-shadow: var(--shadow-soft), var(--shadow-inner);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 50px -15px rgba(131, 127, 118, 0.18), var(--shadow-inner);
+}
+
+.card h2 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-bottom: 32px;
+    color: var(--text-main);
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* ------ 中間：表單區域 ------ */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-left: 4px;
+}
+
+input {
+    font-family: var(--font-body);
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+    color: var(--text-main);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+input::placeholder {
+    color: rgba(131, 127, 118, 0.5);
+}
+
+input:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 4px rgba(155, 168, 158, 0.15);
+    background: #fff;
+}
+
+.submit-btn {
+    margin-top: 16px;
+    background-color: var(--accent-primary);
+    color: white;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 18px;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    letter-spacing: 2px;
+}
+
+.submit-btn:hover {
+    background-color: var(--accent-primary-hover);
+    box-shadow: 0 8px 25px rgba(155, 168, 158, 0.35);
+    transform: translateY(-2px);
+}
+
+.submit-btn:active {
+    transform: translateY(1px);
+}
+
+/* ------ 下方：結果展示區塊 ------ */
+/* 動畫已改由全局 .fade-in 控制 */
+
+.results-content {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    margin-top: 10px;
+}
+
+/* ------ 人類圖能量中心 (BodyGraph) ------ */
+.bodygraph-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: var(--radius-md);
+    padding: 30px 20px;
+    border: 1px dashed rgba(155, 168, 158, 0.6);
+}
+
+.bodygraph {
+    position: relative;
+    width: 300px;
+    height: 460px;
+    margin: 10px auto 20px auto;
+}
+
+.channels-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.center-node {
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    border-radius: 18px; /* 現代軟圓角維持療癒感 */
+    border: none;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    outline: none;
+}
+
+/* 節點絕對坐標映射 (對應傳統人類圖形狀與位置) */
+.node-head { top: 32px; left: 150px; }
+.node-ajna { top: 92px; left: 150px; }
+.node-throat { top: 162px; left: 150px; }
+.node-g { top: 242px; left: 150px; }
+.node-heart { top: 222px; left: 232px; }
+.node-sacral { top: 322px; left: 150px; }
+.node-root { top: 412px; left: 150px; }
+.node-spleen { top: 332px; left: 72px; }
+.node-sp { top: 332px; left: 272px; }
+
+/* 狀態：有定義 */
+.center-node.defined {
+    background-color: var(--accent-primary);
+    color: white;
+    border: 2px solid var(--accent-primary);
+    box-shadow: 0 4px 15px rgba(155, 168, 158, 0.3);
+}
+
+/* 狀態：空白無定義 */
+.center-node.undefined {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: var(--text-main);
+    border: 2px solid rgba(155, 168, 158, 0.5);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+/* 整體 SVG 線條的效果 */
+.channels-lines {
+    stroke: rgba(155, 168, 158, 0.4);
+    opacity: 1;
+    filter: none;
+}
+
+.bodygraph {
+    filter: drop-shadow(0 4px 10px rgba(155, 168, 158, 0.15));
+}
+
+/* 互動效果 */
+.center-node:hover {
+    transform: translate(-50%, -50%) scale(1.08) translateY(-2px);
+    box-shadow: 0 8px 20px rgba(155, 168, 158, 0.4);
+}
+
+.center-node.active {
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 0 0 4px rgba(212, 197, 192, 0.6);
+    z-index: 3;
+}
+
+.chart-label {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    letter-spacing: 1px;
+}
+
+/* 文字解析佔位區 */
+.tags {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.tag {
+    background: rgba(212, 197, 192, 0.25);
+    color: var(--text-main);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.skeleton-text {
+    height: 12px;
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: 6px;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.skeleton-text.short {
+    width: 65%;
+}
+
+/* 動態詳細解析標題與徽章 */
+.detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.detail-header h3 {
+    margin-bottom: 0 !important;
+}
+
+.status-badge {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.defined-badge {
+    background-color: rgba(155, 168, 158, 0.25);
+    color: var(--accent-primary-hover);
+}
+
+.undefined-badge {
+    background-color: rgba(212, 197, 192, 0.35);
+    color: var(--text-main);
+}
+
+/* 洞察重點提示框 */
+.insight-box {
+    margin-top: 32px;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 28px;
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--accent-primary);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.insight-box.secondary-insight {
+    border-color: transparent;
+    border-left-color: var(--accent-secondary);
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.insight-box h3 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+    color: var(--accent-primary-hover);
+    font-family: var(--font-heading);
+    letter-spacing: 1px;
+    text-shadow: none;
+}
+
+.insight-box.secondary-insight h3 {
+    color: #bfaea9;
+    text-shadow: none;
+}
+
+.insight-box p {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    line-height: 1.7;
+}
+
+/* ------ 頁腳 ------ */
+footer {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    margin-top: 20px;
+    letter-spacing: 1px;
+}
+
+/* ------ 響應式佈局 (Mobile) ------ */
+@media (max-width: 768px) {
+    .container {
+        padding: 40px 16px;
+    }
+    
+    h1 {
+        font-size: 2.4rem;
+    }
+    
+    .card {
+        padding: 32px 20px;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 24px;
+    }
+    
+    .results-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+/* ------ 共用動畫與新元件 ------ */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s cubic-bezier(0.165, 0.84, 0.44, 1), transform 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 下載按鈕 (佔滿網格排版) */
+.results-action {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    padding-top: 30px;
+    margin-top: 20px;
+    border-top: 1px dashed rgba(155, 168, 158, 0.3);
+}
+
+.download-btn {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, #7d8e83 100%);
+    color: white;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 18px 42px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 6px 20px rgba(155, 168, 158, 0.3);
+    animation: float-pulse 3s infinite ease-in-out;
+}
+
+@keyframes float-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(155, 168, 158, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(155, 168, 158, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(155, 168, 158, 0); }
+}
+
+.download-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(155, 168, 158, 0.45);
+    animation: none;
+}
+
+.download-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 4px 10px rgba(155, 168, 158, 0.3);
+}
+
+.btn-text, .btn-icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+}
+
+.loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+@keyframes spin {
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.download-btn.loading .btn-text,
+.download-btn.loading .btn-icon {
+    opacity: 0;
+}
+
+.download-btn.loading .loader {
+    opacity: 1;
+}
+
+/* 確保手機瀏覽器全螢幕高度正常覆蓋，避免漂浮背景被截斷 */
+@supports (min-height: 100dvh) {
+    body {
+        min-height: 100dvh;
+    }
+}
