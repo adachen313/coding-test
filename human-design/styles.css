@@ -1,26 +1,26 @@
 :root {
-    /* 暗黑螢光宇宙系 (Dark Neon Palette) */
-    --bg-color: #0b0c10;           /* 深邃神祕的暗夜黑 */
-    --text-main: #f8fafc;          /* 清爽冷白，提升對比度 */
-    --text-light: #a3b8cc;         /* 科技感的極光星灰 */
-    --accent-primary: #00f0ff;     /* 賽博青藍 (Neon Cyan) */
-    --accent-primary-hover: #00d2df;
-    --accent-secondary: #bc13fe;   /* 賽博紫粉 (Neon Purple) */
+    /* 莫蘭迪色系 (Morandi Palette) */
+    --bg-color: #f6f5f0;           /* 溫暖的灰白色，作為底色 */
+    --text-main: #4d4b46;          /* 柔和的深炭灰，代替純黑，降低對比度 */
+    --text-light: #837f76;         /* 灰褐色，用於副標題與次要文字 */
+    --accent-primary: #9ba89e;     /* 鼠尾草綠 (Sage Green)，帶來療癒平靜感 */
+    --accent-primary-hover: #839186;
+    --accent-secondary: #d4c5c0;   /* 藕粉色 / 灰粉，用於圖形或點綴 */
     
-    /* 未來感暗黑玻璃擬態 (Dark Glassmorphism) */
-    --card-bg: rgba(16, 20, 31, 0.65);
-    --card-border: rgba(0, 240, 255, 0.25);
+    /* 玻璃擬態 (Glassmorphism) 卡片背景 */
+    --card-bg: rgba(255, 255, 255, 0.65);
+    --card-border: rgba(255, 255, 255, 0.5);
     
     /* 字體設定 */
     --font-heading: 'Noto Serif TC', serif;
     --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     
-    /* 圓角與霓虹光暈 */
+    /* 圓角與陰影 */
     --radius-lg: 24px;
     --radius-md: 16px;
     --radius-sm: 8px;
-    --shadow-soft: 0 8px 32px 0 rgba(0, 240, 255, 0.15);
-    --shadow-inner: inset 0 1px 2px rgba(255, 255, 255, 0.05);
+    --shadow-soft: 0 10px 40px -10px rgba(131, 127, 118, 0.12);
+    --shadow-inner: inset 0 2px 4px rgba(255, 255, 255, 0.8);
 }
 
 * {
@@ -57,16 +57,16 @@ body {
     background: var(--accent-secondary);
     top: -150px;
     left: -200px;
-    opacity: 0.25;
+    opacity: 0.55;
 }
 
 .blob-2 {
     width: 700px;
     height: 700px;
-    background: var(--accent-primary);
+    background: #e1e4dc; /* 淡淡的灰綠色 */
     bottom: -200px;
     right: -250px;
-    opacity: 0.15;
+    opacity: 0.55;
     animation-delay: -10s;
 }
 
@@ -177,8 +177,8 @@ input {
     font-family: var(--font-body);
     padding: 16px 20px;
     border-radius: var(--radius-sm);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background: rgba(16, 20, 31, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    background: rgba(255, 255, 255, 0.7);
     font-size: 1rem;
     color: var(--text-main);
     transition: all 0.3s ease;
@@ -186,13 +186,13 @@ input {
 }
 
 input::placeholder {
-    color: rgba(148, 163, 184, 0.5);
+    color: rgba(131, 127, 118, 0.5);
 }
 
 input:focus {
     border-color: var(--accent-primary);
-    box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.2), 0 0 15px rgba(0, 240, 255, 0.1);
-    background: rgba(20, 25, 40, 0.95);
+    box-shadow: 0 0 0 4px rgba(155, 168, 158, 0.15);
+    background: #fff;
 }
 
 .submit-btn {
@@ -290,42 +290,39 @@ input:focus {
 /* 狀態：有定義 */
 .center-node.defined {
     background-color: var(--accent-primary);
-    color: #000;
+    color: white;
     border: 2px solid var(--accent-primary);
-    box-shadow: 0 0 15px var(--accent-primary);
-    text-shadow: none;
+    box-shadow: 0 4px 15px rgba(155, 168, 158, 0.3);
 }
 
 /* 狀態：空白無定義 */
 .center-node.undefined {
-    background-color: rgba(11, 12, 16, 0.8);
+    background-color: rgba(255, 255, 255, 0.9);
     color: var(--text-main);
-    border: 2px solid var(--accent-primary);
-    box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.3), 0 0 5px rgba(0, 240, 255, 0.2);
+    border: 2px solid rgba(155, 168, 158, 0.5);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
 }
 
-/* 整體 SVG 線條的發光效果 */
+/* 整體 SVG 線條的效果 */
 .channels-lines {
-    stroke: var(--accent-primary);
-    opacity: 0.35;
-    filter: drop-shadow(0 0 8px var(--accent-primary));
+    stroke: rgba(155, 168, 158, 0.4);
+    opacity: 1;
+    filter: none;
 }
 
 .bodygraph {
-    filter: drop-shadow(0 0 35px rgba(0, 240, 255, 0.18));
+    filter: drop-shadow(0 4px 10px rgba(155, 168, 158, 0.15));
 }
 
 /* 互動效果 */
 .center-node:hover {
     transform: translate(-50%, -50%) scale(1.08) translateY(-2px);
-    box-shadow: 0 0 25px var(--accent-primary), inset 0 0 15px rgba(255,255,255,0.5);
-    border-color: #fff;
+    box-shadow: 0 8px 20px rgba(155, 168, 158, 0.4);
 }
 
 .center-node.active {
     transform: translate(-50%, -50%) scale(1.15);
-    box-shadow: 0 0 0 3px #fff, 0 0 30px var(--accent-secondary);
-    border-color: var(--accent-secondary);
+    box-shadow: 0 0 0 4px rgba(212, 197, 192, 0.6);
     z-index: 3;
 }
 
@@ -394,36 +391,35 @@ input:focus {
     color: var(--text-main);
 }
 
-/* 洞察重點提示框 (Cyberpunk 暗色主題) */
+/* 洞察重點提示框 */
 .insight-box {
     margin-top: 32px;
-    background: rgba(16, 20, 31, 0.5);
+    background: rgba(255, 255, 255, 0.8);
     padding: 28px;
     border-radius: var(--radius-md);
-    box-shadow: 0 4px 20px rgba(0, 240, 255, 0.05);
-    border: 1px solid rgba(0, 240, 255, 0.1);
     border-left: 4px solid var(--accent-primary);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
 }
 
 .insight-box.secondary-insight {
-    border-color: rgba(188, 19, 254, 0.1);
-    border-left: 4px solid var(--accent-secondary);
+    border-color: transparent;
+    border-left-color: var(--accent-secondary);
     margin-top: 20px;
-    box-shadow: 0 4px 20px rgba(188, 19, 254, 0.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
 }
 
 .insight-box h3 {
     font-size: 1.15rem;
     margin-bottom: 12px;
-    color: var(--accent-primary);
+    color: var(--accent-primary-hover);
     font-family: var(--font-heading);
     letter-spacing: 1px;
-    text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+    text-shadow: none;
 }
 
 .insight-box.secondary-insight h3 {
-    color: var(--accent-secondary);
-    text-shadow: 0 0 8px rgba(188, 19, 254, 0.5);
+    color: #bfaea9;
+    text-shadow: none;
 }
 
 .insight-box p {
