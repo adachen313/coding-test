@@ -1,0 +1,241 @@
+·
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人類圖覺察之旅 | Human Design</title>
+    <!-- 引入質感字體：Noto Serif TC 用作標題，Outfit 用作內文英文與數字 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600&family=Outfit:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- 療癒感背景裝飾 -->
+    <div class="background-decor blob-1"></div>
+    <div class="background-decor blob-2"></div>
+
+    <div class="container">
+        <!-- 上方：顯眼的標題與簡介 -->
+        <header class="hero fade-in">
+            <span class="eyebrow">Discover Your True Blueprint</span>
+            <h1>人類圖覺察之旅</h1>
+            <p class="subtitle">輸入你的出生資訊，解開宇宙為你預備的專屬藍圖，重新找回生命的流動與平靜。</p>
+        </header>
+
+        <main>
+            <!-- 中間：輸入表單 -->
+            <section class="card form-section fade-in">
+                <h2>繪製圖表</h2>
+                <!-- 簡單的 inline JS 讓表單送出時可以顯示下方的結果區塊，營造無需後端的展示效果 -->
+                <form id="design-form"
+                    onsubmit="event.preventDefault(); document.getElementById('results').style.display = 'block'; setTimeout(() => document.getElementById('results').scrollIntoView({behavior: 'smooth'}), 100);">
+                    <div class="form-group">
+                        <label for="name">姓名</label>
+                        <input type="text" id="name" placeholder="請輸入姓名" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dob">出生日期</label>
+                            <input type="date" id="dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tob">出生時間</label>
+                            <input type="time" id="tob" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">出生地點</label>
+                        <input type="text" id="location" placeholder="例如：台北市, 台灣" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">開始解析與覺察</button>
+                </form>
+            </section>
+
+            <!-- 下方：分析結果展示區 (預設隱藏，點擊按鈕後出現) -->
+            <section id="results" class="card results-section fade-in" style="display: none;">
+                <h2>專屬解析結果</h2>
+                <div class="results-content">
+
+                    <!-- 左側：圖表與中心區塊 -->
+                    <div class="bodygraph-container">
+                        <div class="bodygraph">
+                            <!-- SVG 連接通道線條 (Channels) -->
+                            <svg class="channels-bg" width="300" height="460" xmlns="http://www.w3.org/2000/svg">
+                                <g class="channels-lines">
+                                    <line x1="150" y1="32" x2="150" y2="412" />
+                                    <line x1="150" y1="162" x2="232" y2="222" />
+                                    <line x1="150" y1="242" x2="232" y2="222" />
+                                    <line x1="232" y1="222" x2="272" y2="332" />
+                                    <line x1="150" y1="162" x2="72" y2="332" />
+                                    <line x1="150" y1="162" x2="272" y2="332" />
+                                    <line x1="150" y1="242" x2="72" y2="332" />
+                                    <line x1="150" y1="242" x2="272" y2="332" />
+                                    <line x1="150" y1="322" x2="72" y2="332" />
+                                    <line x1="150" y1="322" x2="272" y2="332" />
+                                    <line x1="150" y1="412" x2="72" y2="332" />
+                                    <line x1="150" y1="412" x2="272" y2="332" />
+                                </g>
+                            </svg>
+                            <!-- 絕對定位能量中心節點 -->
+                            <button type="button" class="center-node defined node-head" data-id="head">頭腦</button>
+                            <button type="button" class="center-node undefined node-ajna" data-id="ajna">邏輯</button>
+                            <button type="button" class="center-node defined node-throat" data-id="throat">喉嚨</button>
+                            <button type="button" class="center-node defined node-g" data-id="g">G中心</button>
+                            <button type="button" class="center-node undefined node-heart" data-id="heart">意志力</button>
+                            <button type="button" class="center-node undefined node-spleen" data-id="spleen">直覺</button>
+                            <button type="button" class="center-node defined node-sacral" data-id="sacral">薦骨</button>
+                            <button type="button" class="center-node defined node-sp" data-id="solarplexus">情緒</button>
+                            <button type="button" class="center-node undefined node-root" data-id="root">根部</button>
+                        </div>
+                        <p class="chart-label">點擊能量中心查看解析</p>
+                    </div>
+
+                    <!-- 右側：骨架屏文字佔位與洞察結論 -->
+                    <div class="analysis-placeholder">
+                        <div class="tags">
+                            <span class="tag">類型：顯示生產者</span>
+                            <span class="tag">權威：薦骨權威</span>
+                            <span class="tag">策略：等待回應並告知</span>
+                        </div>
+
+                        <div class="skeleton-text"></div>
+                        <div class="skeleton-text"></div>
+                        <div class="skeleton-text short"></div>
+
+                        <!-- 動態中心詳細解析區塊 -->
+                        <div id="center-detail" class="insight-box detail-box" style="display: none;">
+                            <div class="detail-header">
+                                <h3 id="detail-title">中心名稱</h3>
+                                <span id="detail-status" class="status-badge">狀態</span>
+                            </div>
+                            <p id="detail-desc">說明文字...</p>
+                        </div>
+
+                        <!-- 預設顯示的核心覺察 (當沒有點擊任何中心時顯示) -->
+                        <div id="default-insight">
+                            <div class="insight-box">
+                                <h3>策略：等待回應並告知</h3>
+                                <p>身為「顯示生產者」，你擁有強大的生命力。你的核心策略是『等待回應並告知』。不要盲目發起，等生命給予提示並聽從身體回應後，在行動前**告知**那些會受影響的人，即可消除阻力。
+                                </p>
+                            </div>
+
+                            <div class="insight-box secondary-insight">
+                                <h3>內在權威：薦骨權威</h3>
+                                <p>聽從身體當下的『恩』或『唔』的回應。面對選擇時，不要依賴頭腦邏輯，請別人給你明確的是非題，信任那股源自薦骨最真實的聲音。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 新增：下載按鈕區塊 -->
+                    <div class="results-action fade-in">
+                        <button class="download-btn"
+                            onclick="this.classList.add('loading'); setTimeout(() => { this.classList.remove('loading'); alert('美麗的假動作！未來將為您自動生成並下載精美的 PDF 解析報告。'); }, 2000);">
+                            <span class="btn-text">下載專屬解析報告</span>
+                            <span class="btn-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </span>
+                            <div class="loader"></div>
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 人類圖覺察之旅. 設計充滿愛與平靜。</p>
+        </footer>
+    </div>
+
+    <script>
+        const centersData = {
+            head: { name: "頭腦中心 (Head)", defined: "靈感與壓力。有定義者有固定的思考模式。", undefined: "靈感與壓力。無定義者易受他人想法干擾。" },
+            ajna: { name: "邏輯中心 (Ajna)", defined: "處理與研究。有定義者處理資訊穩定。", undefined: "處理與研究。無定義者思維靈活但易焦慮。" },
+            throat: { name: "喉嚨中心 (Throat)", defined: "表達與行動。有定義者說話有影響力。", undefined: "表達與行動。無定義者需等待正確時機發言。" },
+            g: { name: "G中心 (G-Center)", defined: "自我認同與方向。有定義者方向明確。", undefined: "自我認同與方向。無定義者像變色龍，環境決定狀態。" },
+            heart: { name: "意志力中心 (Heart/Ego)", defined: "意志與物質價值。有定義者承諾力強。", undefined: "意志與物質價值。無定義者不需證明自己。" },
+            solarplexus: { name: "情緒中心 (Solar Plexus)", defined: "情感與清明。有定義者需等待情緒週期。", undefined: "情感與清明。無定義者易吸收他人情緒。" },
+            sacral: { name: "薦骨中心 (Sacral)", defined: "生命力與動力。有定義者有穩定續航力。", undefined: "生命力與動力。無定義者不適合長期高強度勞動。" },
+            spleen: { name: "直覺中心 (Spleen)", defined: "生存本能與健康。有定義者直覺敏銳。", undefined: "生存本能與健康。無定義者易產生不安全感。" },
+            root: { name: "根部中心 (Root)", defined: "壓力與動力。有定義者抗壓性高。", undefined: "壓力與動力。無定義者易被壓力推著跑。" }
+        };
+
+        const nodes = document.querySelectorAll('.center-node');
+        const detailBox = document.getElementById('center-detail');
+        const defaultInsight = document.getElementById('default-insight');
+        const detailTitle = document.getElementById('detail-title');
+        const detailStatus = document.getElementById('detail-status');
+        const detailDesc = document.getElementById('detail-desc');
+
+        nodes.forEach(node => {
+            node.addEventListener('click', (e) => {
+                e.preventDefault();
+                nodes.forEach(n => n.classList.remove('active'));
+                node.classList.add('active');
+
+                const id = node.getAttribute('data-id');
+                const data = centersData[id];
+                const isDefined = node.classList.contains('defined');
+
+                if (data) {
+                    detailTitle.textContent = data.name;
+                    detailStatus.textContent = isDefined ? "有定義" : "空白 (無定義)";
+                    detailDesc.textContent = isDefined ? data.defined : data.undefined;
+
+                    if (isDefined) {
+                        detailStatus.className = 'status-badge defined-badge';
+                    } else {
+                        detailStatus.className = 'status-badge undefined-badge';
+                    }
+
+                    defaultInsight.style.display = 'none';
+                    detailBox.style.display = 'block';
+
+                    detailBox.style.animation = 'none';
+                    detailBox.offsetHeight;
+                    detailBox.style.animation = 'fadeIn 0.5s ease-out';
+
+                    if (window.innerWidth <= 768) {
+                        setTimeout(() => {
+                            detailBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }, 100);
+                    }
+                }
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        document.getElementById('design-form').addEventListener('submit', () => {
+            setTimeout(() => {
+                const res = document.getElementById('results');
+                res.classList.add('visible');
+            }, 50);
+        });
+    </script>
+</body>
+
+</html>
